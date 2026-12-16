@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal | Kalyan Setu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .legalpage{padding:8rem 0 6rem}
+  .legalpage h1{font-size:clamp(2.2rem,5vw,3.2rem)}
+  .legalpage h2{font-size:1.6rem;margin:2.4rem 0 .8rem}
+  .legalpage p,.legalpage li{color:var(--slate);line-height:1.75}
+  .legalpage li{position:relative;padding-left:1.3rem;margin-top:.5rem}
+  .legalpage li::before{content:"";position:absolute;left:0;top:.65rem;width:6px;height:6px;background:var(--gold);border-radius:50%}
+  .legalpage__nav{display:flex;gap:1.4rem;margin:1.6rem 0 3rem;flex-wrap:wrap}
+  .legalpage__nav a{text-decoration:none;font-weight:500;color:var(--navy);border-bottom:2px solid var(--gold-soft);padding-bottom:.2rem}
+  .legalpage section{scroll-margin-top:90px;padding-top:1.5rem;border-top:1px solid var(--mist)}
+  .backlink{display:inline-block;margin-bottom:1.6rem;color:var(--gold-deep);font-weight:500;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="nav solid" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html#home"><img class="brand__logo" src="assets/logo.png" alt="Kalyan Setu logo"></a>
+    <nav class="menu"><a href="index.html">Back to site</a></nav>
+  </div>
+</header>
+
+<main class="legalpage">
+  <div class="wrap">
+    <a class="backlink" href="index.html">&larr; Kalyan Setu</a>
+    <h1>Legal</h1>
+    <p class="lead">Kalyan Setu is currently in its foundation stage, with company incorporation in progress. These pages explain how we handle your information and the terms of using this website. We will keep them updated as the company is formally registered.</p>
+    <nav class="legalpage__nav">
+      <a href="#privacy">Privacy policy</a>
+      <a href="#terms">Terms of use</a>
+      <a href="#disclaimer">Disclaimer</a>
+    </nav>
+
+    <section id="privacy">
+      <h2>Privacy policy</h2>
+      <p>When you use the contact form on this site, we collect the information you choose to share: your name, email address, optional phone number, the role you select and your message. We use this only to respond to you and to understand who is reaching out to Kalyan Setu.</p>
+      <p>We do not sell your information. We do not use it for advertising. It is stored securely and is visible only to the Kalyan Setu founding team.</p>
+      <ul>
+        <li>You can ask us to delete any message you have sent by emailing us with the request.</li>
+        <li>We keep messages only as long as needed to respond and to keep a record of supporter interest.</li>
+        <li>This site does not use tracking or advertising cookies.</li>
+      </ul>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of use</h2>
+      <p>This website describes Kalyan Setu, a company at the planning and incorporation stage. Content on this site, including the name, logo, brand mark and written material, belongs to Kalyan Setu and its founder and should not be reproduced without permission.</p>
+      <p>Information about our progress, plans and timelines reflects our current stage and may change as the company develops. Nothing on this site is a binding offer of investment, partnership or employment; any such arrangement will be confirmed separately and in writing.</p>
+    </section>
+
+    <section id="disclaimer">
+      <h2>Disclaimer</h2>
+      <p>Kalyan Setu Private Limited is in the process of incorporation. References to the company on this site describe an initiative being built, not yet a fully registered and operating entity, until incorporation is complete. Figures, dates and milestones on the "Current stage" section reflect our best understanding at the time of publishing and are updated as work progresses.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__base">
+    <p>&copy; <span id="year">2026</span> Kalyan Setu.</p>
+    <a href="index.html">Back to home</a>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

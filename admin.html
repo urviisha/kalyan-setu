@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Kalyan Setu</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- Sign-in gate -->
+<div class="gate" id="gate">
+  <form class="gate__card" id="loginForm">
+    <img class="gate__logo" src="assets/logo.png" alt="Kalyan Setu">
+    <h1>Admin sign-in</h1>
+    <p class="gate__note" id="gateNote">Sign in with the admin account created in Firebase Authentication.</p>
+    <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="gate__status" id="gateStatus" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<!-- Admin shell (hidden until signed in) -->
+<div class="admin" id="admin" hidden>
+  <header class="admin__top">
+    <button class="admin__burger" id="sideToggle" type="button" aria-label="Toggle menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <a class="admin__brand" href="index.html"><img src="assets/logo-white.png" alt="Kalyan Setu"></a>
+    <div class="admin__who"><span id="whoEmail"></span><button class="linklike" id="signOut" type="button">Sign out</button></div>
+  </header>
+
+  <div class="admin__body">
+    <nav class="admin__side" id="sideNav">
+      <p class="side__label">Website content</p>
+      <button class="side__item active" data-tab="progress" type="button">Progress</button>
+      <button class="side__item" data-tab="contact-info" type="button">Contact info</button>
+
+      <p class="side__label">Form submissions</p>
+      <button class="side__item" data-tab="contact-submissions" type="button">Contact messages<span class="side__count" id="count-contact-submissions"></span></button>
+      <button class="side__item" data-tab="volunteers" type="button">Volunteers<span class="side__count" id="count-volunteers"></span></button>
+      <button class="side__item" data-tab="donations" type="button">Donations<span class="side__count" id="count-donations"></span></button>
+      <button class="side__item" data-tab="feedback" type="button">Feedback<span class="side__count" id="count-feedback"></span></button>
+      <button class="side__item" data-tab="users" type="button">Users (all)<span class="side__count" id="count-users"></span></button>
+
+      <p class="side__label">Operations</p>
+      <button class="side__item" data-tab="beneficiaries" type="button">Beneficiaries</button>
+      <button class="side__item" data-tab="food-distribution" type="button">Food distribution</button>
+      <button class="side__item" data-tab="expenses" type="button">Expenses</button>
+    </nav>
+
+    <main class="admin__main">
+
+      <!-- PROGRESS -->
+      <section class="panel" id="panel-progress">
+        <div class="panel__head"><div><h2>Current stage</h2><p class="muted">Powers the "Where we are today" section on the homepage.</p></div></div>
+        <div class="cols">
+          <div class="col">
+            <div class="col__head"><h3>Done / in motion</h3><button class="btn btn--sm" id="addToday" type="button">+ Add item</button></div>
+            <ul class="itemlist" id="todayList"></ul>
+          </div>
+          <div class="col">
+            <div class="col__head"><h3>What remains</h3><button class="btn btn--sm" id="addRemaining" type="button">+ Add item</button></div>
+            <ul class="itemlist" id="remainingList"></ul>
+          </div>
+        </div>
+        <button class="btn" id="saveProgress" type="button">Save progress</button>
+        <p class="savemsg" id="progressSaveMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- CONTACT INFO -->
+      <section class="panel" id="panel-contact-info" hidden>
+        <div class="panel__head"><div><h2>Contact info</h2><p class="muted">Shown in the Contact section on the homepage.</p></div></div>
+        <form class="opform" id="contactSettingsForm">
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email"></div>
+          <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel"></div>
+          <div class="field"><label for="cLocation">Location</label><input id="cLocation" type="text"></div>
+          <button class="btn" type="submit">Save contact info</button>
+          <p class="savemsg" id="contactSaveMsg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- SUBMISSION-STYLE PANELS (read-only lists, generated by admin.js) -->
+      <section class="panel" id="panel-contact-submissions" hidden>
+        <div class="panel__head"><div><h2>Contact messages</h2><p class="muted">Sent through the homepage "Let's talk" form.</p></div><button class="btn btn--sm" data-refresh="contact_submissions" type="button">Refresh</button></div>
+        <ul class="cardlist" id="list-contact-submissions"></ul>
+        <p class="muted empty" id="empty-contact-submissions" hidden>No messages yet.</p>
+      </section>
+
+      <section class="panel" id="panel-volunteers" hidden>
+        <div class="panel__head"><div><h2>Volunteers</h2><p class="muted">Sign-ups from the "Get involved" section.</p></div><button class="btn btn--sm" data-refresh="volunteers" type="button">Refresh</button></div>
+        <ul class="cardlist" id="list-volunteers"></ul>
+        <p class="muted empty" id="empty-volunteers" hidden>No volunteer sign-ups yet.</p>
+      </section>
+
+      <section class="panel" id="panel-donations" hidden>
+        <div class="panel__head"><div><h2>Donations</h2><p class="muted">Support / donation pledges from the website.</p></div><button class="btn btn--sm" data-refresh="donations" type="button">Refresh</button></div>
+        <ul class="cardlist" id="list-donations"></ul>
+        <p class="muted empty" id="empty-donations" hidden>No pledges yet.</p>
+      </section>
+
+      <section class="panel" id="panel-feedback" hidden>
+        <div class="panel__head"><div><h2>Feedback</h2><p class="muted">What visitors think of Kalyan Setu.</p></div><button class="btn btn--sm" data-refresh="feedback" type="button">Refresh</button></div>
+        <ul class="cardlist" id="list-feedback"></ul>
+        <p class="muted empty" id="empty-feedback" hidden>No feedback yet.</p>
+      </section>
+
+      <section class="panel" id="panel-users" hidden>
+        <div class="panel__head"><div><h2>Users</h2><p class="muted">Master directory \u2014 everyone who has filled any form on the site.</p></div><button class="btn btn--sm" data-refresh="users" type="button">Refresh</button></div>
+        <div class="tablewrap">
+          <table class="datatable" id="table-users">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Location</th><th>Purpose</th><th>Date &amp; time</th></tr></thead>
+            <tbody id="tbody-users"></tbody>
+          </table>
+        </div>
+        <p class="muted empty" id="empty-users" hidden>No users yet.</p>
+      </section>
+
+      <!-- OPERATIONS PANELS (admin-entered, add + list + delete) -->
+      <section class="panel" id="panel-beneficiaries" hidden>
+        <div class="panel__head"><div><h2>Beneficiaries</h2><p class="muted">People Kalyan Setu is serving \u2014 entered manually by the team.</p></div></div>
+        <form class="opform" id="form-beneficiaries">
+          <div class="field"><label for="beName">Name</label><input id="beName" type="text" required></div>
+          <div class="field"><label for="bePhone">Phone</label><input id="bePhone" type="tel"></div>
+          <div class="field"><label for="beLocation">Location</label><input id="beLocation" type="text"></div>
+          <div class="field"><label for="beCategory">Category</label>
+            <select id="beCategory"><option>Student</option><option>Worker</option><option>Driver</option><option>Family</option><option>Other</option></select>
+          </div>
+          <div class="field field--wide"><label for="beNotes">Notes</label><input id="beNotes" type="text"></div>
+          <button class="btn btn--sm" type="submit">+ Add beneficiary</button>
+        </form>
+        <div class="tablewrap">
+          <table class="datatable" id="table-beneficiaries">
+            <thead><tr><th>Name</th><th>Phone</th><th>Location</th><th>Category</th><th>Notes</th><th>Added</th><th></th></tr></thead>
+            <tbody id="tbody-beneficiaries"></tbody>
+          </table>
+        </div>
+        <p class="muted empty" id="empty-beneficiaries" hidden>No beneficiaries recorded yet.</p>
+      </section>
+
+      <section class="panel" id="panel-food-distribution" hidden>
+        <div class="panel__head"><div><h2>Food distribution</h2><p class="muted">Logs of each meal service \u2014 entered manually by the team.</p></div></div>
+        <form class="opform" id="form-food-distribution">
+          <div class="field"><label for="fdDate">Date</label><input id="fdDate" type="date" required></div>
+          <div class="field"><label for="fdLocation">Location</label><input id="fdLocation" type="text"></div>
+          <div class="field"><label for="fdMeals">Meals served</label><input id="fdMeals" type="number" min="0"></div>
+          <div class="field"><label for="fdCount">Beneficiaries reached</label><input id="fdCount" type="number" min="0"></div>
+          <div class="field field--wide"><label for="fdNotes">Notes</label><input id="fdNotes" type="text"></div>
+          <button class="btn btn--sm" type="submit">+ Add log</button>
+        </form>
+        <div class="tablewrap">
+          <table class="datatable" id="table-food-distribution">
+            <thead><tr><th>Date</th><th>Location</th><th>Meals</th><th>Beneficiaries</th><th>Notes</th><th></th></tr></thead>
+            <tbody id="tbody-food-distribution"></tbody>
+          </table>
+        </div>
+        <p class="muted empty" id="empty-food-distribution" hidden>No distribution logs yet.</p>
+      </section>
+
+      <section class="panel" id="panel-expenses" hidden>
+        <div class="panel__head"><div><h2>Expenses</h2><p class="muted">Running record of spending \u2014 entered manually by the team.</p></div></div>
+        <form class="opform" id="form-expenses">
+          <div class="field"><label for="exDate">Date</label><input id="exDate" type="date" required></div>
+          <div class="field"><label for="exCategory">Category</label>
+            <select id="exCategory"><option>Ingredients</option><option>Equipment</option><option>Rent</option><option>Salaries</option><option>Marketing</option><option>Other</option></select>
+          </div>
+          <div class="field"><label for="exAmount">Amount (\u20B9)</label><input id="exAmount" type="number" min="0" step="0.01" required></div>
+          <div class="field field--wide"><label for="exNote">Note</label><input id="exNote" type="text"></div>
+          <button class="btn btn--sm" type="submit">+ Add expense</button>
+        </form>
+        <p class="total" id="expenseTotal"></p>
+        <div class="tablewrap">
+          <table class="datatable" id="table-expenses">
+            <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Note</th><th></th></tr></thead>
+            <tbody id="tbody-expenses"></tbody>
+          </table>
+        </div>
+        <p class="muted empty" id="empty-expenses" hidden>No expenses recorded yet.</p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
